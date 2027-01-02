@@ -391,6 +391,8 @@ Verdict: **Keep existing (0.13.6)** (MIT, MSRV 1.71.1, `default-features = false
 
 ### `serde-saphyr` (with `yaml_serde` / `noyalib` alternatives)
 
+**2027-01-02 implementation update:** [Core PR 229](https://github.com/cppalliance/runvil-core/pull/229) replaces `serde_yaml_ng` with `serde-saphyr` 3.2.0 in Markdown, prompts, help pages and eight Plugin builds. Core's updated lockfile drops `unsafe-libyaml`. The feature baseline enables only `deserialize` for `serde-saphyr`. Frontmatter and Plugin tests, Clippy, formatting, cargo-deny and feature-check passed locally. Assistant and Workshop still lock the old decoder through their pinned Core revision. The dependency table and verdict below describe the original survey.
+
 **Pure-Rust, actively maintained YAML replacement for stale `serde_yaml_ng` (`RUSTSEC-2024-0449`).**
 
 Verdict: **Adopt to replace `serde_yaml_ng`** (`serde-saphyr` 3.2.0, MIT OR Apache-2.0, MSRV 1.89, not yet in `runvil-*`). All three workspaces lock `serde_yaml_ng` 0.10.0, which pulls unmaintained `unsafe-libyaml`. `serde-saphyr` uses pure-Rust `granit-parser` with panic-free parsing and clear errors, ideal for typed `SKILL.md` / frontmatter structs. If `runvil-markdown` needs a drop-in generic `Value` DOM instead, use `yaml_serde` (0.10.7, MIT OR Apache-2.0; audit `libyaml-rs` unsafe posture first) or `#![forbid(unsafe_code)]` `noyalib` (0.0.65, MIT OR Apache-2.0, still pre-0.1).
